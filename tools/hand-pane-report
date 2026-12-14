@@ -1,10 +1,7 @@
 #!/bin/sh
 set -eu
 
-# hand-pane is the name; terminals started before the 14 Dec rename only know
-# the old one, so both are sent until those windows are gone (each terminal
-# ignores the name it doesn't know). Drop the second after the next reboot.
-osc_commands='hand-pane foot-tmux-pane'
+osc_commands='hand-pane'
 
 status_rows() {
     case "$1" in
