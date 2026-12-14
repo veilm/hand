@@ -1,8 +1,14 @@
-# foot-tmux
+# hand
+
+(Formerly foot-tmux; renamed 14 Dec 2026. The tmux pane OSC keeps its
+original name, `foot-tmux-pane`.)
 
 This is a foot fork with some minor UX changes that I like. The original source, as of March 2026, is on [codeberg](https://codeberg.org/dnkl/foot).
 
 Changes:
+- `paste-trim-trailing-newlines=yes` under `[main]` drops newlines at the end of
+  pasted text (clipboard, primary, drag and drop), so a pasted command waits for
+  Enter and an editor's cursor stays at the end of the last pasted line.
 - text cursors can move smoothly between cells. enable this under `[cursor]`:
   ```ini
   smooth-cursor-movement=yes
@@ -23,20 +29,20 @@ Changes:
   cannot peek out beyond the border. a test config is available at
   `examples/tmux-active-pane-border.conf`, or add hooks like:
   ```
-  set-hook -g client-attached       'run-shell -b "sh /home/light/src/foot-tmux/tools/foot-tmux-pane-report #{client_tty}"'
-  set-hook -g client-resized        'run-shell -b "sh /home/light/src/foot-tmux/tools/foot-tmux-pane-report #{client_tty}"'
-  set-hook -g window-resized        'run-shell -b "sh /home/light/src/foot-tmux/tools/foot-tmux-pane-report"'
-  set-hook -g window-layout-changed 'run-shell -b "sh /home/light/src/foot-tmux/tools/foot-tmux-pane-report"'
-  set-hook -g window-pane-changed   'run-shell -b "sh /home/light/src/foot-tmux/tools/foot-tmux-pane-report"'
-  set-hook -g session-window-changed 'run-shell -b "sh /home/light/src/foot-tmux/tools/foot-tmux-pane-report"'
-  run-shell -b "sh /home/light/src/foot-tmux/tools/foot-tmux-pane-report"
+  set-hook -g client-attached       'run-shell -b "sh /home/light/src/hand/tools/hand-pane-report #{client_tty}"'
+  set-hook -g client-resized        'run-shell -b "sh /home/light/src/hand/tools/hand-pane-report #{client_tty}"'
+  set-hook -g window-resized        'run-shell -b "sh /home/light/src/hand/tools/hand-pane-report"'
+  set-hook -g window-layout-changed 'run-shell -b "sh /home/light/src/hand/tools/hand-pane-report"'
+  set-hook -g window-pane-changed   'run-shell -b "sh /home/light/src/hand/tools/hand-pane-report"'
+  set-hook -g session-window-changed 'run-shell -b "sh /home/light/src/hand/tools/hand-pane-report"'
+  run-shell -b "sh /home/light/src/hand/tools/hand-pane-report"
   ```
 
 Install:
 ```
-git clone https://github.com/veilm/foot-tmux
-cd foot-tmux
-./install.sh # creates /usr/local/bin/foot-tmux
+git clone https://github.com/veilm/foot-tmux hand
+cd hand
+./install.sh # creates /usr/local/bin/hand
 ```
 
 Original README:
