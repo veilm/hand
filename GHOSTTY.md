@@ -27,7 +27,7 @@ The proposed advantages do not matter enough for this setup:
 - read-only terminal behavior is unnecessary because tmux pane contents can
   already be opened in the text editor;
 - terminal creation is extremely rare, so daemon-backed launch speed is
-  irrelevant, and Foot supports a server mode if it is ever needed;
+  irrelevant, and Hand supports a server mode if it is ever needed;
 - command progress, command-finished notifications, prompt navigation, and
   native scrollback features do not improve the agent-heavy tmux workflow;
 - Hyprland already provides global bindings, window management, and anything
@@ -37,11 +37,11 @@ The proposed advantages do not matter enough for this setup:
 - terminal background images are redundant because the real wallpaper is
   visible through transparent terminals;
 - systemd resource controls and a terminal scripting API are not needed because
-  tmux, workstation scripts, Hyprland, and the editable Foot source already
+  tmux, workstation scripts, Hyprland, and the editable Hand source already
   provide the required control.
 
 We should continue using and extending hand. Reconsider Ghostty only if a
 future release demonstrates a genuinely compelling capability that materially
-improves the actual workflow and would be unreasonable to reproduce in Foot.
+improves the actual workflow and would be unreasonable to reproduce in Hand.
 Ordinary feature growth, popularity, GPU acceleration, or cosmetic demos are
 not sufficient reasons to reopen the comparison.

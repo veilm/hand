@@ -40,11 +40,11 @@ minor=$(echo "${new_version}" | sed -r 's/([0-9]+)\.([0-9]+)\.([0-9]+).*/\2/')
 patch=$(echo "${new_version}" | sed -r 's/([0-9]+)\.([0-9]+)\.([0-9]+).*/\3/')
 extra=$(echo "${new_version}" | sed -r 's/([0-9]+)\.([0-9]+)\.([0-9]+)(-([0-9]+-g[a-z0-9]+) .*)?.*/\5/')
 
-new_version="#define FOOT_VERSION \"${new_version}\"
-#define FOOT_MAJOR ${major}
-#define FOOT_MINOR ${minor}
-#define FOOT_PATCH ${patch}
-#define FOOT_EXTRA \"${extra}\""
+new_version="#define HAND_VERSION \"${new_version}\"
+#define HAND_MAJOR ${major}
+#define HAND_MINOR ${minor}
+#define HAND_PATCH ${patch}
+#define HAND_EXTRA \"${extra}\""
 
 if [ -f "${out_file}" ]; then
     old_version=$(cat "${out_file}")

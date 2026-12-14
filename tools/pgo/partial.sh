@@ -22,8 +22,8 @@ rm -f "${blddir}"/pgo-ok
 cd "${blddir}"
 
 "${blddir}"/tools/utils/xtgettcap
-"${blddir}"/footclient --version
-"${blddir}"/foot --version
+"${blddir}"/handclient --version
+"${blddir}"/hand --version
 "${blddir}"/pgo "${pgo_data}"
 
 touch "${blddir}"/pgo-ok

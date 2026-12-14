@@ -1,4 +1,4 @@
-project('foot', 'c',
+project('hand', 'c',
         version: '1.26.1',
         license: 'MIT',
         meson_version: '>=0.59.0',
@@ -76,7 +76,7 @@ endif
 
 add_project_arguments(
   ['-D_GNU_SOURCE=200809L',
-   '-DFOOT_DEFAULT_TERM="@0@"'.format(get_option('default-terminfo'))] +
+   '-DHAND_DEFAULT_TERM="@0@"'.format(get_option('default-terminfo'))] +
   (utmp_backend != 'none'
   ? ['-DUTMP_ADD="@0@"'.format(utmp_add),
      '-DUTMP_DEL="@0@"'.format(utmp_del),
@@ -89,10 +89,10 @@ add_project_arguments(
     ? ['-D_DEBUG']
    : [cc.get_supported_arguments('-fno-asynchronous-unwind-tables')]) +
   (get_option('ime')
-    ? ['-DFOOT_IME_ENABLED=1']
+    ? ['-DHAND_IME_ENABLED=1']
     : []) +
   (get_option('b_pgo') == 'use'
-    ? ['-DFOOT_PGO_ENABLED=1']
+    ? ['-DHAND_PGO_ENABLED=1']
     : []) +
   cc.get_supported_arguments(
     ['-pedantic',
@@ -105,7 +105,7 @@ terminfo_install_location = get_option('custom-terminfo-install-location')
 
 if terminfo_install_location != ''
   add_project_arguments(
-    ['-DFOOT_TERMINFO_PATH="@0@"'.format(
+    ['-DHAND_TERMINFO_PATH="@0@"'.format(
       join_paths(get_option('prefix'), terminfo_install_location))],
     language: 'c')
 else
@@ -154,7 +154,7 @@ fontconfig = dependency('fontconfig')
 utf8proc = dependency('libutf8proc', required: get_option('grapheme-clustering'))
 
 if utf8proc.found()
-  add_project_arguments('-DFOOT_GRAPHEME_CLUSTERING=1', language: 'c')
+  add_project_arguments('-DHAND_GRAPHEME_CLUSTERING=1', language: 'c')
 endif
 
 if pixman.version().version_compare('>=0.46.0')
@@ -223,12 +223,12 @@ version = custom_target(
 
 python = find_program('python3', native: true)
 generate_builtin_terminfo_py = files('tools/generate-builtin-terminfo.py')
-foot_terminfo = files('data/terminfo/foot.info')
+hand_terminfo = files('data/terminfo/hand.info')
 builtin_terminfo = custom_target(
   'generate_builtin_terminfo',
-  output: 'foot-terminfo.h',
+  output: 'hand-terminfo.h',
   command: [python, generate_builtin_terminfo_py,
-            '@default_terminfo@', foot_terminfo, 'foot', '@OUTPUT@']
+            '@default_terminfo@', hand_terminfo, 'hand', '@OUTPUT@']
 )
 
 generate_emoji_variation_sequences = files('tools/generate-emoji-variation-sequences.py')
@@ -319,14 +319,14 @@ if get_option('b_pgo') == 'generate'
 endif
 
 executable(
-  'foot',
+  'hand',
   'src/async.c', 'src/async.h',
   'src/box-drawing.c', 'src/box-drawing.h',
   'src/config.c', 'src/config.h',
   'src/commands.c', 'src/commands.h',
   'src/extract.c', 'src/extract.h',
   'src/fdm.c', 'src/fdm.h',
-  'src/foot-features.c', 'src/foot-features.h',
+  'src/hand-features.c', 'src/hand-features.h',
   'src/ime.c', 'src/ime.h',
   'src/input.c', 'src/input.h',
   'src/key-binding.c', 'src/key-binding.h',
@@ -354,9 +354,9 @@ executable(
   install: true)
 
 executable(
-  'footclient',
+  'handclient',
   'src/client.c', 'src/client-protocol.h',
-  'src/foot-features.c', 'src/foot-features.h',
+  'src/hand-features.c', 'src/hand-features.h',
   'src/macros.h',
   'src/util.h',
   version,
@@ -366,9 +366,9 @@ executable(
   install: true)
 
 install_data(
-  'data/applications/foot.desktop',
-  'data/applications/foot-server.desktop',
-  'data/applications/footclient.desktop',
+  'data/applications/hand.desktop',
+  'data/applications/hand-server.desktop',
+  'data/applications/handclient.desktop',
   install_dir: join_paths(get_option('datadir'), 'applications'))
 
 systemd = dependency('systemd', required: false)
@@ -386,27 +386,27 @@ if systemd.found() or custom_systemd_units_dir != ''
 
   configure_file(
     configuration: configuration,
-    input: 'data/systemd/foot-server.service.in',
+    input: 'data/systemd/hand-server.service.in',
     output: '@BASENAME@',
     install_dir: systemd_units_dir
     )
 
   install_data(
-    'data/systemd/foot-server.socket',
+    'data/systemd/hand-server.socket',
     install_dir: systemd_units_dir)
 endif
 
 scdoc = dependency('scdoc', native: true, required: get_option('docs'))
-install_data('data/config/foot.ini', install_dir: join_paths(get_option('sysconfdir'), 'xdg', 'foot'))
+install_data('data/config/hand.ini', install_dir: join_paths(get_option('sysconfdir'), 'xdg', 'hand'))
 if scdoc.found()
   install_data(
-    'LICENSE', 'README.md', 'docs/CHANGELOG.md',
-    install_dir: join_paths(get_option('datadir'), 'doc', 'foot'))
+    'LICENSE', 'README.md',
+    install_dir: join_paths(get_option('datadir'), 'doc', 'hand'))
   subdir('docs')
 endif
 
 if get_option('themes')
-  install_subdir('data/themes', install_dir: join_paths(get_option('datadir'), 'foot'))
+  install_subdir('data/themes', install_dir: join_paths(get_option('datadir'), 'hand'))
 endif
 
 terminfo_base_name = get_option('terminfo-base-name')
@@ -423,8 +423,8 @@ if tic.found()
   )
 
   preprocessed = configure_file(
-    input: 'data/terminfo/foot.info',
-    output: 'foot.info.preprocessed',
+    input: 'data/terminfo/hand.info',
+    output: 'hand.info.preprocessed',
     configuration: conf_data,
   )
   custom_target(
