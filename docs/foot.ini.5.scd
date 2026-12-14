@@ -238,6 +238,14 @@ empty string to be set, but it must be quoted: *KEY=""*
 
 	Default: _yes_
 
+*paste-trim-trailing-newlines*
+	Boolean. When enabled, newlines at the very end of pasted text
+	(clipboard or primary selection) are not sent. A pasted shell
+	command then waits for Enter instead of running at once, and an
+	editor's cursor stays at the end of the last pasted line.
+
+	Default: _no_
+
 *box-drawings-uses-font-glyphs*
 	Boolean. When disabled, foot generates box/line drawing characters
 	itself. There are several advantages to doing this instead of using

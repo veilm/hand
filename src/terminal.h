@@ -554,6 +554,14 @@ struct terminal {
     } custom_glyphs;
 
     bool is_sending_paste_data;
+
+    /* paste-trim-trailing-newlines: \r/\n at the end of the paste data
+     * received so far, held back until either more text follows (then
+     * sent) or the paste ends (then dropped) */
+    struct {
+        char data[64];
+        size_t len;
+    } paste_held_newlines;
     ptmx_buffer_list_t ptmx_buffers;
     ptmx_buffer_list_t ptmx_paste_buffers;
 

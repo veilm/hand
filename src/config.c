@@ -1126,6 +1126,9 @@ parse_section_main(struct context *ctx)
     else if (streq(key, "box-drawings-uses-font-glyphs"))
         return value_to_bool(ctx, &conf->box_drawings_uses_font_glyphs);
 
+    else if (streq(key, "paste-trim-trailing-newlines"))
+        return value_to_bool(ctx, &conf->paste_trim_trailing_newlines);
+
     else if (streq(key, "utmp-helper")) {
         if (!value_to_str(ctx, &conf->utmp_helper_path))
             return false;
@@ -3533,6 +3536,7 @@ config_load(struct config *conf, const char *conf_path,
         .vertical_letter_offset = {.pt = 0, .px = 0},
         .use_custom_underline_offset = false,
         .box_drawings_uses_font_glyphs = false,
+        .paste_trim_trailing_newlines = false,
         .underline_thickness = {.pt = 0., .px = -1},
         .strikeout_thickness = {.pt = 0., .px = -1},
         .dpi_aware = false,

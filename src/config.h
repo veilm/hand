@@ -289,6 +289,7 @@ struct config {
     struct pt_or_px strikeout_thickness;
 
     bool box_drawings_uses_font_glyphs;
+    bool paste_trim_trailing_newlines;
     bool can_shape_grapheme;
 
     struct {

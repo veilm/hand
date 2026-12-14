@@ -2362,17 +2362,57 @@ text_from_clipboard(struct seat *seat, struct terminal *term,
 }
 
 static void
+paste_flush_held_newlines(struct terminal *term)
+{
+    if (term->paste_held_newlines.len > 0) {
+        term_paste_data_to_slave(
+            term, term->paste_held_newlines.data,
+            term->paste_held_newlines.len);
+        term->paste_held_newlines.len = 0;
+    }
+}
+
+static void
 receive_offer(char *data, size_t size, void *user)
 {
     struct terminal *term = user;
     xassert(term->is_sending_paste_data);
-    term_paste_data_to_slave(term, data, size);
+
+    if (!term->conf->paste_trim_trailing_newlines) {
+        term_paste_data_to_slave(term, data, size);
+        return;
+    }
+
+    /*
+     * Pasted text that ends in a newline would otherwise run a shell
+     * command at once, or leave an editor's cursor on a new empty line.
+     * Data arrives in chunks, so the newlines at the end of each chunk
+     * are held back; they are sent if more text follows, and dropped
+     * when the paste ends (receive_offer_done).
+     */
+    size_t keep = size;
+    while (keep > 0 && (data[keep - 1] == '\n' || data[keep - 1] == '\r'))
+        keep--;
+
+    if (keep > 0) {
+        paste_flush_held_newlines(term);
+        term_paste_data_to_slave(term, data, keep);
+    }
+
+    for (size_t i = keep; i < size; i++) {
+        if (term->paste_held_newlines.len == sizeof(term->paste_held_newlines.data))
+            paste_flush_held_newlines(term);
+        term->paste_held_newlines.data[term->paste_held_newlines.len++] = data[i];
+    }
 }
 
 static void
 receive_offer_done(void *user)
 {
     struct terminal *term = user;
+
+    /* Trailing newlines of the paste (paste-trim-trailing-newlines) */
+    term->paste_held_newlines.len = 0;
 
     if (term->bracketed_paste)
         term_paste_data_to_slave(term, "\033[201~", 6);
