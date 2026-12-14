@@ -115,34 +115,8 @@ In all other cases the exit code is that of the client application
 
 Client applications use the terminfo identifier specified by the
 environment variable *TERM* (set by hand) to determine terminal
-capabilities.
-
-Hand has two terminfo definitions: *hand* and *hand-direct*, with
-*hand* being the default.
-
-The difference between the two is in the number of colors they
-describe; *hand* describes 256 colors and *hand-direct* 16.7 million
-colors (24-bit truecolor).
-
-Note that using the *hand* terminfo does not limit the number of
-usable colors to 256; applications can still use 24-bit RGB colors. In
-fact, most applications work best with *hand* (including 24-bit
-colors)). Using *\*-direct* terminfo entries has been known to crash
-some ncurses applications even.
-
-There are however applications that need a *\*-direct* terminfo entry
-for 24-bit support. Emacs is one such example.
-
-While using either *hand* or *hand-direct* is strongly recommended, it
-is possible to use e.g. *xterm-256color* as well. This can be useful
-when remoting to a system where hand's terminfo entries cannot easily
-be installed.
-
-Note that terminfo entries can be installed in the user's home
-directory. I.e. if you do not have root access, or if there is no
-distro package for hand's terminfo entries, you can install hand's
-terminfo entries manually, by copying *hand* and *hand-direct* to
-*~/.terminfo/f/*.
+capabilities. Hand sets *TERM=foot* by default and uses the *foot* and
+*foot-direct* entries that ncurses ships; see *hand*(1).
 
 # ENVIRONMENT
 
