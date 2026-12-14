@@ -2,12 +2,12 @@
 
 Decision timestamp: `1786145172`
 
-We considered replacing foot-tmux with Ghostty and decided against it. Ghostty
+We considered replacing hand with Ghostty and decided against it. Ghostty
 is not worth further investigation or migration work for our current workflow.
 
 The main issue is that Ghostty has a larger, more complicated codebase while
 our most important terminal behavior is highly specific to this fork. In
-particular, foot-tmux recognizes tmux separators, renders them as transparent
+particular, hand recognizes tmux separators, renders them as transparent
 double-width gaps, punches those gaps through window padding, and aligns an
 animated active-pane border with the resulting geometry. Reproducing this
 faithfully in Ghostty would require invasive renderer and layout changes. A
@@ -40,7 +40,7 @@ The proposed advantages do not matter enough for this setup:
   tmux, workstation scripts, Hyprland, and the editable Foot source already
   provide the required control.
 
-We should continue using and extending foot-tmux. Reconsider Ghostty only if a
+We should continue using and extending hand. Reconsider Ghostty only if a
 future release demonstrates a genuinely compelling capability that materially
 improves the actual workflow and would be unreasonable to reproduce in Foot.
 Ordinary feature growth, popularity, GPU acceleration, or cosmetic demos are

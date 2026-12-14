@@ -1,7 +1,10 @@
 #!/bin/sh
 set -eu
 
-osc_command='foot-tmux-pane'
+# hand-pane is the name; terminals started before the 14 Dec rename only know
+# the old one, so both are sent until those windows are gone (each terminal
+# ignores the name it doesn't know). Drop the second after the next reboot.
+osc_commands='hand-pane foot-tmux-pane'
 
 status_rows() {
     case "$1" in
@@ -19,7 +22,9 @@ emit_clear() {
             continue
         fi
         [ -w "$tty" ] || continue
-        printf '\033]777;%s;clear\033\\' "$osc_command" > "$tty"
+        for osc_command in $osc_commands; do
+            printf '\033]777;%s;clear\033\\' "$osc_command" > "$tty"
+        done
     done
 }
 
@@ -38,8 +43,10 @@ emit_geometry() {
         status=${status%%;*}
         rows=$(status_rows "$status")
 
-        printf '\033]777;%s;%s;status_rows=%s\033\\' \
-            "$osc_command" "$data" "$rows" > "$tty"
+        for osc_command in $osc_commands; do
+            printf '\033]777;%s;%s;status_rows=%s\033\\' \
+                "$osc_command" "$data" "$rows" > "$tty"
+        done
     done
 }
 

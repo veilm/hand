@@ -167,7 +167,7 @@ tmux_pane_border_current_rect(struct terminal *term,
 }
 
 static void
-osc_foot_tmux_pane(struct terminal *term, char *string)
+osc_hand_pane(struct terminal *term, char *string)
 {
     if (streq(string, "clear")) {
         term->tmux_pane.valid = false;
@@ -271,7 +271,7 @@ osc_foot_tmux_pane(struct terminal *term, char *string)
     return;
 
 invalid:
-    LOG_WARN("OSC 777 foot-tmux-pane: invalid pane geometry");
+    LOG_WARN("OSC 777 hand-pane: invalid pane geometry");
 }
 
 static void
@@ -1942,8 +1942,8 @@ osc_dispatch(struct terminal *term)
 
         if (strncmp(string, "notify", param_brk - string) == 0)
             osc_notify(term, param_brk + 1);
-        else if (strncmp(string, "foot-tmux-pane", param_brk - string) == 0)
-            osc_foot_tmux_pane(term, param_brk + 1);
+        else if (strncmp(string, "hand-pane", param_brk - string) == 0)
+            osc_hand_pane(term, param_brk + 1);
         else
             UNHANDLED();
         break;

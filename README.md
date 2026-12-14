@@ -1,9 +1,6 @@
 # hand
 
-(Formerly foot-tmux; renamed 14 Dec 2026. The tmux pane OSC keeps its
-original name, `foot-tmux-pane`.)
-
-This is a foot fork with some minor UX changes that I like. The original source, as of March 2026, is on [codeberg](https://codeberg.org/dnkl/foot).
+This is a foot fork with some minor UX changes that I like. The original source, as of March 2026, is on [ngmi cringeberg](https://codeberg.org/dnkl/foot).
 
 Changes:
 - `paste-trim-trailing-newlines=yes` under `[main]` drops newlines at the end of
@@ -40,7 +37,7 @@ Changes:
 
 Install:
 ```
-git clone https://github.com/veilm/foot-tmux hand
+git clone https://github.com/veilm/hand
 cd hand
 ./install.sh # creates /usr/local/bin/hand
 ```
