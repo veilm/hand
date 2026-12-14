@@ -1748,7 +1748,7 @@ csi_dispatch(struct terminal *term, uint8_t final)
 
             char reply[64];
             size_t n = xsnprintf(
-                reply, sizeof(reply), "\033P>|hand(%u.%u.%u%s%s)\033\\",
+                reply, sizeof(reply), "\033P>|foot(%u.%u.%u%s%s)\033\\",
                 HAND_MAJOR, HAND_MINOR, HAND_PATCH,
                 HAND_EXTRA[0] != '\0' ? "-" : "", HAND_EXTRA);
             term_to_slave(term, reply, n);
@@ -1868,7 +1868,7 @@ csi_dispatch(struct terminal *term, uint8_t final)
              * hexadecimal value from 00 through FF.
              */
 
-            term_to_slave(term, "\033P!|48414e44\033\\", 14);  /* HAND */
+            term_to_slave(term, "\033P!|466f4f54\033\\", 14);  /* FOOT: programs detect foot by this */
             break;
 
         case 'u': {
