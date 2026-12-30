@@ -42,10 +42,15 @@ cd hand
 ./install.sh # creates /usr/local/bin/hand
 ```
 
+Below is the original foot README, with `foot` replaced by `hand` to match the name here. It still says foot where that's about the original project, or about how the terminal identifies itself to other programs (hand still answers as foot). Bugs should be reported here, not to foot.
 
-# Documentation
+# ![Logo: a terminal with a foot shaped prompt](data/icons/hicolor/48x48/apps/hand.png) hand
 
 The fast, lightweight and minimalistic Wayland terminal emulator.
+
+[![CI status](https://ci.codeberg.org/api/badges/dnkl/foot/status.svg)](https://ci.codeberg.org/dnkl/foot)
+
+[![Packaging status](https://repology.org/badge/vertical-allrepos/foot.svg?columns=4)](https://repology.org/project/foot/versions)
 
 
 ## Index
@@ -53,6 +58,8 @@ The fast, lightweight and minimalistic Wayland terminal emulator.
 1. [Features](#features)
 1. [Installing](#installing)
 1. [Configuration](#configuration)
+1. [Troubleshooting](#troubleshooting)
+1. [Why the name 'foot'?](#why-the-name-foot)
 1. [Fonts](#fonts)
 1. [Shortcuts](#shortcuts)
    1. [Keyboard](#keyboard)
@@ -71,15 +78,21 @@ The fast, lightweight and minimalistic Wayland terminal emulator.
 1. [Keypad](#keypad)
 1. [DPI and font size](#dpi-and-font-size)
 1. [Supported OSCs](#supported-oscs)
-1. [Programmatically checking if running in hand](#programmatically-checking-if-running-in-hand)
+1. [Programmatically checking if running in foot](#programmatically-checking-if-running-in-foot)
 1. [XTGETTCAP](#xtgettcap)
+1. [Credits](#Credits)
 1. [Bugs](#bugs)
+1. [Contact](#contact)
+   1. [IRC](#irc)
+   1. [Mastodon](#mastodon)
+1. [Sponsoring/donations](#sponsoring-donations)
 1. [License](#license)
 
 
 ## Features
 
-* Fast (see [benchmarks](docs/benchmark.md))
+* Fast (see [benchmarks](docs/benchmark.md), and
+  [performance](https://codeberg.org/dnkl/foot/wiki/Performance))
 * Lightweight, in dependencies, on-disk and in-memory
 * Wayland native
 * DE agnostic
@@ -109,10 +122,33 @@ See [INSTALL.md](docs/INSTALL.md).
 
 **hand** can be configured by creating a file
 `$XDG_CONFIG_HOME/hand/hand.ini` (defaulting to
-`~/.config/hand/hand.ini`).  A template for that is
-[data/config/hand.ini](data/config/hand.ini).
+`~/.config/hand/hand.ini`).  A template for that can usually be found
+in `/etc/xdg/hand/hand.ini` or
+[here](data/config/hand.ini).
 
 Further information can be found in hand's man page `hand.ini(5)`.
+
+
+## Troubleshooting
+
+See the [wiki](https://codeberg.org/dnkl/foot/wiki#user-content-troubleshooting)
+
+
+## Why the name 'foot'?
+
+I'm bad at names. Most of my projects usually start out as _foo
+something_ (for example, [yambar](https://codeberg.org/dnkl/yambar)
+was _f00bar_ for a while).
+
+So why _foot_?
+
+_foo terminal_ → _footerm_ → _foot_
+
+Pretty bad, I know.
+
+As a side note, if you pronounce the _foo_ part of _foot_ the same way
+you pronounce _foobar_, then _foot_ sounds a lot like the Swedish word
+_fot_, which incidentally means (you guessed it) _foot_.
 
 
 ## Fonts
@@ -169,8 +205,9 @@ These are the default shortcuts. See `man hand.ini` and the example
 : Reset font size
 
 <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>n</kbd>
-: Spawn a new terminal. If the shell has been configured to emit the
-  OSC 7 escape sequence,
+: Spawn a new terminal. If the shell has been [configured to emit the
+  OSC 7 escape
+  sequence](https://codeberg.org/dnkl/foot/wiki#user-content-spawning-new-terminal-instances-in-the-current-working-directory),
   the new terminal will start in the current working directory.
 
 <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>o</kbd>
@@ -182,11 +219,11 @@ These are the default shortcuts. See `man hand.ini` and the example
 
 <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>z</kbd>
 : Jump to the previous, currently not visible, prompt. Requires [shell
-  integration](#shell-integration).
+  integration](https://codeberg.org/dnkl/foot/wiki#user-content-jumping-between-prompts).
 
 <kbd>ctrl</kbd>+<kbd>shift</kbd>+<kbd>x</kbd>
 : Jump to the next prompt. Requires [shell
-  integration](#shell-integration).
+  integration](https://codeberg.org/dnkl/foot/wiki#user-content-jumping-between-prompts).
 
 
 #### Scrollback search
@@ -352,7 +389,9 @@ the current working directory, **if** the shell in the "parent"
 terminal reports directory changes.
 
 This is done with the OSC-7 escape sequence. Most shells can be
-scripted to do this, if they do not support it natively.
+scripted to do this, if they do not support it natively. See the
+[wiki](https://codeberg.org/dnkl/foot/wiki#user-content-spawning-new-terminal-instances-in-the-current-working-directory)
+for details.
 
 
 ### Jumping between prompts
@@ -373,7 +412,9 @@ precmd() {
 }
 ```
 
-Other shells can be configured the same way.
+See the
+[wiki](https://codeberg.org/dnkl/foot/wiki#user-content-jumping-between-prompts)
+for details, and examples for other shells.
 
 ### Piping last command's output
 
@@ -407,7 +448,9 @@ function hand_cmd_end --on-event fish_postexec
 end
 ```
 
-Other shells can be configured the same way.
+See the
+[wiki](https://codeberg.org/dnkl/foot/wiki#user-content-piping-last-command-s-output)
+for details, and examples for other shells
 
 
 ## Alt/meta
@@ -484,7 +527,7 @@ multiplied.
 
 For this reason, and because of the new _fractional scaling_ protocol
 (see below for details), and because this is how Wayland applications
-are expected to behave, hand defaults to scaling fonts
+are expected to behave, hand >= 1.15 will default to scaling fonts
 using the compositor's scaling factor, and **not** the monitor
 DPI.
 
@@ -558,21 +601,21 @@ See the **hand-ctlseqs**(7) man page for a complete list of supported
 control sequences.
 
 
-## Programmatically checking if running in hand
+## Programmatically checking if running in foot
 
-Hand does **not** set any environment variables that can be used to
-identify hand (reading `TERM` is not reliable since the user may have
+Foot does **not** set any environment variables that can be used to
+identify foot (reading `TERM` is not reliable since the user may have
 chosen to use a different terminfo).
 
 You can instead use the escape sequences to read the _Secondary_ and
 _Tertiary Device Attributes_ (secondary/tertiary DA, for short).
 
-The tertiary DA response is always `\EP!|48414e44\E\\`, where
-`48414e44` is `HAND` in hex.
+The tertiary DA response is always `\EP!|464f4f54\E\\`, where
+`464f4f54` is `FOOT` in hex.
 
 The secondary DA response is `\E[>1;XXYYZZ;0c`, where `XXYYZZ` is
-hand's major, minor and patch version numbers, in decimal, using two
-digits for each number. For example, hand-1.4.2 would respond with
+foot's major, minor and patch version numbers, in decimal, using two
+digits for each number. For example, foot-1.4.2 would respond with
 `\E[>1;010402;0c`.
 
 **Note**: not all terminal emulators implement tertiary DA. Most
@@ -582,12 +625,12 @@ _Primary DA_.
 Thus, a safe way to query the terminal is to request the tertiary,
 secondary and primary DA all at once, in that order. All terminals
 should ignore escape sequences they do not recognize. You will have to
-parse the response (which in hand will consist of all three DA
+parse the response (which in foot will consist of all three DA
 responses, all at once) to determine which requests the terminal
 emulator actually responded to.
 
-Starting with version 1.7.0, hand also implements `XTVERSION`, to
-which it will reply with `\EP>|hand(version)\E\\`. Version is
+Starting with version 1.7.0, foot also implements `XTVERSION`, to
+which it will reply with `\EP>|foot(version)\E\\`. Version is
 e.g. "1.8.2" for a regular release, or "1.8.2-36-g7db8e06f" for a git
 build.
 
@@ -648,6 +691,12 @@ will be answered with a response of the form `uname=$(uname -s)`,
 where `$(uname -s)` is the name of the OS hand was compiled for.
 
 
+# Credits
+
+* [Ordoviz](https://codeberg.org/Ordoviz), for designing and
+contributing foot's [logo](data/icons/hicolor/48x48/apps/hand.png).
+
+
 # Bugs
 
 Please report bugs to https://github.com/veilm/hand/issues
@@ -664,6 +713,30 @@ The report should contain the following:
 - If reporting a crash, please try to provide a `bt full` backtrace
   with symbols.
 - Steps to reproduce. The more details the better.
+
+
+# Contact
+
+## IRC
+
+Ask questions, hang out, sing praise or just say hi in the `#foot`
+channel on
+[irc.libera.chat](https://web.libera.chat/?channels=#foot). Logs are
+available at https://libera.irclog.whitequark.org/foot.
+
+
+## Mastodon
+
+Every now and then I post foot related updates on
+[@dnkl@social.treehouse.systems](https://social.treehouse.systems/@dnkl)
+
+
+# Sponsoring/donations
+
+* Liberapay: https://liberapay.com/dnkl
+* GitHub Sponsors: https://github.com/sponsors/dnkl
+
+[![Donate using Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/dnkl/donate)
 
 
 # License
